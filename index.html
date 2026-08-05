@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandria Cyryll Mae S. Fiesta — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF8;
+    --bg-raised: #F1F0EB;
+    --ink: #1C1F1D;
+    --ink-soft: #55564F;
+    --muted: #8C8C86;
+    --line: #E4E2DC;
+    --accent: #4E6E5E;
+    --accent-soft: #E4EBE6;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    background: rgba(250,250,248,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 18px 0;
+  }
+
+  .nav-mark{
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .nav-links a:hover{ color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-flex{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .hero-text{ flex: 1; min-width: 0; }
+
+  .status{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .status-dot{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes pulse{
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 5.5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+
+  .hero p.lede{
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .hero-meta span b{
+    display:block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ---------- Hero buttons ---------- */
+  .hero-buttons{
+    display: flex;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .btn-resume,
+  .btn-github{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-resume{
+    background: #0FC2FF;
+    color: #0B0F14;
+    border: 2px solid #0FC2FF;
+  }
+
+  .btn-resume:hover{ opacity: 0.88; }
+
+  .btn-github{
+    background: #0B0F14;
+    color: #0FC2FF;
+    border: 2px solid #0FC2FF;
+  }
+
+  .btn-github:hover{ background: #171D24; }
+
+  .btn-resume:active,
+  .btn-github:active{ transform: scale(0.97); }
+
+  /* ---------- Hero photo (ID card) ---------- */
+  .hero-photo{
+    flex-shrink: 0;
+    transform-origin: top center;
+    animation: dropSway 1.4s ease forwards;
+  }
+
+  .id-card{
+    position: relative;
+    width: 200px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    box-shadow: 0 10px 24px rgba(28,31,29,0.12);
+  }
+
+  .id-strap{
+    width: 10px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin: 0 auto 10px;
+  }
+
+  .id-card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    background: var(--bg-raised);
+  }
+
+  .id-label{
+    margin-top: 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  @keyframes dropSway{
+    0%   { transform: translateY(-140px) rotate(0deg); opacity: 0; }
+    45%  { transform: translateY(0) rotate(0deg); opacity: 1; }
+    58%  { transform: rotate(9deg); }
+    70%  { transform: rotate(-7deg); }
+    81%  { transform: rotate(5deg); }
+    90%  { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* ---------- Section shared ---------- */
+  section{
+    padding: 72px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h2{
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  /* ---------- About ---------- */
+  .about-body{
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 620px;
+  }
+
+  .about-body p + p{ margin-top: 14px; }
+
+  .about-extra{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    max-width: 720px;
+  }
+
+  .about-extra .skill-group h4{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .about-extra .skill-group ul{
+    list-style: none;
+  }
+
+  .about-extra .skill-group li{
+    font-size: 14.5px;
+    padding: 5px 0;
+    color: var(--ink-soft);
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .about-extra .skill-group li:last-child{ border-bottom: none; }
+
+  /* ---------- Projects ---------- */
+  .projects-wrap{
+    max-width: 1120px;
+  }
+
+  .projects{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .project{
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .project:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(28,31,29,0.10);
+    border-color: var(--accent);
+  }
+
+  .project-thumb{
+    width: 100%;
+    height: 170px;
+    display: block;
+    object-fit: cover;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-body{
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .project-tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .project h3{
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .project p{
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+
+  .project-links{
+    display:flex;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .project-links a{
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+  }
+
+  .project-links a:hover{ border-bottom-color: var(--accent); }
+
+  .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .stack span{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+  }
+
+  .skill-group h4{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-group ul{
+    list-style: none;
+  }
+
+  .skill-group li{
+    font-size: 14.5px;
+    padding: 5px 0;
+    color: var(--ink-soft);
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .skill-group li:last-child{ border-bottom: none; }
+
+  /* ---------- Certifications & Achievements ---------- */
+  .certificates-wrap{
+    max-width: 1120px;
+  }
+
+  .certificates-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .cert-card{
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .cert-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(28,31,29,0.10);
+    border-color: var(--accent);
+  }
+
+  .cert-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .cert-card h3{
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .cert-issuer{
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .cert-date{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cert-link{
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+    align-self: flex-start;
+  }
+
+  .cert-link:hover{ border-bottom-color: var(--accent); }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    border-bottom: none;
+    padding-bottom: 96px;
+  }
+
+  .contact h2{ margin-bottom: 16px; }
+
+  .contact p.lede{
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .contact-links{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .contact-links a{
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 12px 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .contact-links a.primary{
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .contact-links a:not(.primary):hover{
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  footer{
+    padding: 28px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    display:flex;
+    justify-content: space-between;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px){
+    .hero{ padding: 64px 0 48px; }
+    .hero-flex{ flex-direction: column; align-items: flex-start; }
+    .hero-photo{ margin-top: 24px; }
+    section{ padding: 48px 0; }
+    footer{ flex-direction: column; gap: 6px; }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .status-dot{ animation: none; }
+    .hero-photo{ animation: none; }
+  }
+
+  /* ---------- Focus visibility ---------- */
+  a:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="nav-mark">Portfolio</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certifications and Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-flex">
+    <div class="hero-text">
+      <div class="status"><span class="status-dot"></span> 2026 internships</div>
+      <h1>Alexandria Cyryll Mae S. Fiesta</h1>
+      <p class="lede">Cybersecurity student. That are interested in growing inside the networking and still processing gaining new skills.</p>
+      <div class="hero-buttons">
+        <a class="btn-resume" href="resume.pdf" download>Download Resume</a>
+        <a class="btn-github" href="https://github.com/cyzakloki" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="id-card">
+        <div class="id-strap"></div>
+        <img src="profile.png" alt="Alexandria Cyryll Mae S. Fiesta">
+        <div class="id-label">CyberINsecurity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 — About</div>
+    <h2>About me</h2>
+    <div class="about-body">
+        <p> A Motivated Information Technology student with dedication and a strong interest in cybersecurity and
+            technical support, device troubleshooting, basic networking, and software-related tasks. 
+            I'm eager to earn new skills and knowledge in the cybersecurity field and exploring the latest tools.
+            I enjoy learning how network systems work, identifying vulnerabilities, and finding ways to strengthen defenses.</p>
+    </div>
+
+    <div class="about-extra">
+      <div class="skill-group">
+        <h4>Education</h4>
+        <ul>
+          <li>BS Information Technology</li>
+          <li>4th Year Student</li>
+          <li>Relevant coursework in networking</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Programming</h4>
+        <ul>
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>HTML & CSS</li>
+          <li>SQL basics</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Cybersecurity</h4>
+        <ul>
+          <li>Basic network security</li>
+          <li>Vulnerability awareness</li>
+          <li>Device & system troubleshooting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap projects-wrap">
+    <div class="eyebrow">02 — Projects</div>
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <img class="project-thumb" src="barangay.png" alt="HealthConBar dashboard screenshot">
+        <div class="project-body">
+          <div class="project-tag">2026</div>
+          <h3>HealthConBar</h3>
+          <p>A web-based barangay health center system for San Casimiro, Licab, Nueva Ecija — tracks patient records, BHW information, and health care records for babies, pregnant women, and deworming programs.</p>
+          <div class="stack"><span>HTML</span><span>PHP</span><span>Css</span><span>Postgre</span></div>
+          <div class="project-links">
+            <a href="https://snbhwlicab.onrender.com/index.html" target="_blank" rel="noopener">Live demo →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project">
+        <img class="project-thumb" src="resq.png" alt="ResQinPeace: A Centralized Web-Based System for Post-Call Incident Reporting and Documenting Management for the MDRRMO in Licab, Nueva Ecija">
+        <div class="project-body">
+          <div class="project-tag">2025</div>
+          <h3>ResQinPeace</h3>
+          <p>A centralize web-based system for post-call incident reporting and documenting management for the MDRRMO in Licab, Nueva Ecija.</p>
+          <div class="stack"><span>HTML</span><span>PHP</span><span>Css</span><span>Sql</span></div>
+          <div class="project-links">
+            <a href="http://localhost:8080/system_resq/mdrrmo_login.php" target="_blank" rel="noopener">Live demo →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project">
+        <img class="project-thumb" src="coffee.png" alt="User Interface Coffee Shop">
+        <div class="project-body">
+          <div class="project-tag">2025</div>
+          <h3>User Interface Coffee Shop</h3>
+          <p>This is a school project for a UI/UX Design for a Coffee Shop website.</p>
+          <div class="stack"><span>Figma</span></div>
+          <div class="project-links">
+            <a href="System-Design.docx" target="_blank" rel="noopener">Write-up →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project">
+        <img class="project-thumb" src="comic.png" alt="Commissioned Graphic Design">
+        <div class="project-body">
+          <div class="project-tag">2025</div>
+          <h3>Commissioned Graphic Design</h3>
+          <p>Designed a custom comic-inspired educational magazine layout for a client. I worked with the provided content and transformed it into a visually engaging design using typography, color composition, and layout principles while meeting the client's requirements.</p>
+          <div class="stack"><span>Canva</span></div>
+          <div class="project-links">
+            <a href="https://www.canva.com/design/DAG7rb6iUaE/aEBYZGhVSTtDch-i5i3qtA/edit" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">03 — Skills</div>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <ul>
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>SQL</li>
+          <li>PHP</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Tools & frameworks</h4>
+        <ul>
+          <li>Render</li>
+          <li>Cisco Packet Tracer</li>
+          <li>XAMPP</li>
+          <li>Git & GitHub</li>
+          <li>PostgreSQL</li>
+          <li>Draw.io</li>
+          <li>Semaphore SMS API</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Currently learning</h4>
+        <ul>
+          <li>Docker</li>
+          <li>Networking (TCP/IP, Subnetting, VLANs)</li>
+          <li>Cybersecurity (Defensive & Offensive Basics)</li>
+          <li>Wireshark</li>
+          <li>NMAP</li>
+          <li>Linux and Kali Linux</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap certificates-wrap">
+    <div class="eyebrow">04 — Certifications and Achievements</div>
+    <h2>Certifications & Achievements</h2>
+    <div class="certificates-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Digital Awareness</h3>
+        <div class="cert-date">April 2026</div>
+        <a class="cert-link" href="https://www.credly.com/badges/36c7a42a-555e-4a78-98a4-50e22a83f93b" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Discovering Entrepreneurship</h3>
+        <div class="cert-date">December 2025</div>
+        <a class="cert-link" href="https://www.credly.com/badges/859e65b9-1bc3-4a0a-801a-6de2e7e75cd2" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>CyberOps Associate</h3>
+        <div class="cert-date">December 2025</div>
+        <a class="cert-link" href="https://www.credly.com/badges/530cabda-5367-4d52-be10-ec54493dbbe1" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>CCNA: Enterprise Networking, Security, and Automation</h3>
+        <div class="cert-date">April 2025</div>
+        <a class="cert-link" href="https://www.credly.com/badges/44a6d684-6b99-4a0a-9285-135ec29fa2e5" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Introduction to Cybersecurity</h3>
+        <div class="cert-date">March 2025</div>
+        <a class="cert-link" href="https://www.credly.com/badges/44a6d684-6b99-4a0a-9285-135ec29fa2e5" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+        <div class="cert-date">November 2024</div>
+        <a class="cert-link" href="https://www.credly.com/badges/0713970f-f7a6-4685-a09b-3fedb73b599c" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+       <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>CCNA: Introduction to Networks</h3>
+        <div class="cert-date">March 2024</div>
+        <a class="cert-link" href="https://www.credly.com/badges/f633a55c-7300-467f-a6de-2097a4f313db" target="_blank" rel="noopener">View credential →</a>
+      </div>
+      
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Cybersecurity Seminar</h3>
+        <div class="cert-date">March 2026</div>
+        <a class="cert-link" href="Seminar 1.png" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>BulSu AI Enhanced Seminar</h3>
+        <div class="cert-date">March 2026</div>
+        <a class="cert-link" href="Seminar.png" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>BulSu International Research</h3>
+        <div class="cert-date">March 2025</div>
+        <a class="cert-link" href="Seminar 2.png" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+       <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Networking Seminar</h3>
+        <div class="cert-date">March 2026</div>
+        <a class="cert-link" href="Seminar 3.png" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+       <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <h3>Navigating AI Seminar</h3>
+        <div class="cert-date">March 2024</div>
+        <a class="cert-link" href="Seminar 4.png" target="_blank" rel="noopener">View credential →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">05 — Contact</div>
+    <h2>Contact</h2>
+    <p class="lede">I'm actively applying for internships for September 2026. I reply within a day.</p>
+    <div class="contact-links">
+      <a class="primary" href="mailto:alexandriacyryllmae.student@gmail.com">alexandriacyryllmae.student@gmail.com</a>
+      <a href="https://www.linkedin.com/in/alexandria-fiesta-6809a0320/">LinkedIn ↗</a>
+      <a href="https://github.com/cyzakloki">GitHub ↗</a>
+      <a href="resume.pdf">Resume (PDF) ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
+    <span>© 2026 Alexandria Cyryll Mae S. Fiesta</span>
+    <span>Built with care, one internship application at a time.</span>
+  </div>
+</footer>
+
+</body>
+</html>
